@@ -24,10 +24,10 @@ public class MissionControl
                 switch (explorer)
                 {
                     case Ship ship: 
-                        Console.WriteLine($"  Explorer Ship: {ship.Name} ({ship.Manufacturer})");
+                        Console.WriteLine($"  Explorer Ship");
                         break;
                     case Crew crew:
-                        Console.WriteLine($"  Explorer Crew: {crew.Name} ({crew.Rank})");
+                        Console.WriteLine($"  Explorer Pilot");
                         break;
                     default:
                         Console.WriteLine("  Unknown Explorer Type");

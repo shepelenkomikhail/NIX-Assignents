@@ -7,25 +7,35 @@ class Program
 {
     static void Main(string[] args)
     {
-        ExplorerShip explorer1 = new ExplorerShip();
-        explorer1.Name = "Explorer 1";
-        explorer1.Manufacturer = "Galaxy";
-        explorer1.Speed = 1000;
+        ExplorerShip explorer1 = new ExplorerShip
+        {
+            Name = "Explorer 1",
+            Manufacturer = "Galaxy",
+            Speed = 120,
+            SerialNumber = "EXP-001"
+        };
         
-        PilotCrew pilot1 = new PilotCrew();
-        pilot1.Name = "Pilot 1";
-        pilot1.Rank = "Captain";
-        pilot1.Status = "Active";
+        PilotCrew pilot1 = new PilotCrew
+        {
+            Name = "Pilot 1",
+            Rank = "Captain",
+            Status = "Active",
+            Password = "strongPassword"
+        };;
 
-        CargoShip cargo1 = new CargoShip();
-        cargo1.Name = "Cargo 1";
-        cargo1.Manufacturer = "Galaxy";
-        cargo1.Speed = 500;
+        CargoShip cargo1 = new CargoShip
+        {
+            Name = "Cargo 1",
+            Manufacturer = "Galaxy",
+            Speed = 90
+        };
         
-        EngineerCrew engineer1 = new EngineerCrew();
-        engineer1.Name = "Engineer 1";
-        engineer1.Rank = "Chief Engineer";
-        engineer1.Status = "Active";
+        EngineerCrew engineer1 = new EngineerCrew
+        {
+            Name = "Engineer 1",
+            Rank = "Chief Engineer",
+            Status = "Active"
+        };
         
         Mission mission1 = new Mission();
         mission1.Name = "Mission to Mars";
@@ -40,6 +50,19 @@ class Program
         
         pilot1.Explore();
         pilot1.GatherData();
+
+        string getDiscoverations(PilotCrew pilot, string password)
+        {
+            if (password == pilot.Password)
+            {
+                return pilot.Extraterrial ? "True" : "False";
+            }
+            return "Wrong password";
+            
+        }
+
+        var result = getDiscoverations(pilot1, "strongPassword");
+        Console.WriteLine("New Lands Found ? - " + result);
         
         MissionControl.Missions.Add(mission1);
         MissionControl.AddMission(explorer1, mission1);
