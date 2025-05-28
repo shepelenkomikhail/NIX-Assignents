@@ -1,0 +1,22 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PlanetChecker", "PlanetChecker\PlanetChecker.csproj", "{3EA3B877-FD68-4A4D-8D22-DDF462A480E0}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PlanetCheckerTests", "PlanetCheckerTests\PlanetCheckerTests.csproj", "{FD768002-9783-40A6-BF48-986DA0A80E28}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{3EA3B877-FD68-4A4D-8D22-DDF462A480E0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3EA3B877-FD68-4A4D-8D22-DDF462A480E0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3EA3B877-FD68-4A4D-8D22-DDF462A480E0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3EA3B877-FD68-4A4D-8D22-DDF462A480E0}.Release|Any CPU.Build.0 = Release|Any CPU
+		{FD768002-9783-40A6-BF48-986DA0A80E28}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FD768002-9783-40A6-BF48-986DA0A80E28}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FD768002-9783-40A6-BF48-986DA0A80E28}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FD768002-9783-40A6-BF48-986DA0A80E28}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
