@@ -1,0 +1,6 @@
+namespace RPG_Generator;
+
+public class Mage
+{
+    
+}
