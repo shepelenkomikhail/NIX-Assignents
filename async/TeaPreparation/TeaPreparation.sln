@@ -1,0 +1,22 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TeaMakingSync", "TeaMakingSync\TeaMakingSync.csproj", "{F034768D-E799-4B00-8147-0FF4EC0EC806}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TeaMakingAsync", "TeaMakingAsync\TeaMakingAsync.csproj", "{290AAAAE-4C13-47E2-9926-FB83FCF3EA9A}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{F034768D-E799-4B00-8147-0FF4EC0EC806}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F034768D-E799-4B00-8147-0FF4EC0EC806}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F034768D-E799-4B00-8147-0FF4EC0EC806}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F034768D-E799-4B00-8147-0FF4EC0EC806}.Release|Any CPU.Build.0 = Release|Any CPU
+		{290AAAAE-4C13-47E2-9926-FB83FCF3EA9A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{290AAAAE-4C13-47E2-9926-FB83FCF3EA9A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{290AAAAE-4C13-47E2-9926-FB83FCF3EA9A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{290AAAAE-4C13-47E2-9926-FB83FCF3EA9A}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
