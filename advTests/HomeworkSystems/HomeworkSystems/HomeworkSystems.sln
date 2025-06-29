@@ -1,0 +1,22 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HomeworkSystems", "HomeworkSystems\HomeworkSystems.csproj", "{27CA1FF6-9D3C-40B8-8E7F-78526EC44E77}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HomeworkSystemsTests", "HomeworkSystemsTests\HomeworkSystemsTests.csproj", "{47CEF45A-8418-4887-B866-F998A8B17EAB}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{27CA1FF6-9D3C-40B8-8E7F-78526EC44E77}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{27CA1FF6-9D3C-40B8-8E7F-78526EC44E77}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{27CA1FF6-9D3C-40B8-8E7F-78526EC44E77}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{27CA1FF6-9D3C-40B8-8E7F-78526EC44E77}.Release|Any CPU.Build.0 = Release|Any CPU
+		{47CEF45A-8418-4887-B866-F998A8B17EAB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{47CEF45A-8418-4887-B866-F998A8B17EAB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{47CEF45A-8418-4887-B866-F998A8B17EAB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{47CEF45A-8418-4887-B866-F998A8B17EAB}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

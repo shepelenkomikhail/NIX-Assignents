@@ -1,0 +1,9 @@
+﻿<wpf:ResourceDictionary xml:space="preserve" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:s="clr-namespace:System;assembly=mscorlib" xmlns:ss="urn:shemas-jetbrains-com:settings-storage-xaml" xmlns:wpf="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=c3877279_002D56cc_002D4704_002Da059_002D55c138f96b19/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" IsActive="True" Name="SendEmail_WhenCorrectParameters_IsCalledOnce" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;
+  &lt;TestAncestor&gt;
+    &lt;TestId&gt;xUnit::47CEF45A-8418-4887-B866-F998A8B17EAB::net8.0::HomeworkSystemsTests.EmailSenderTest.SendEmail_WhenCorrectParameters_IsCalledOnce&lt;/TestId&gt;
+    &lt;TestId&gt;xUnit::47CEF45A-8418-4887-B866-F998A8B17EAB::net8.0::HomeworkSystemsTests.EmailSenderTest.SendSMS_WhenCorrectParameters_IsNeverCalled&lt;/TestId&gt;
+    &lt;TestId&gt;xUnit::47CEF45A-8418-4887-B866-F998A8B17EAB::net8.0::HomeworkSystemsTests.StoreDiscountTest&lt;/TestId&gt;
+    &lt;TestId&gt;xUnit::47CEF45A-8418-4887-B866-F998A8B17EAB::net8.0::HomeworkSystemsTests.SeatBookingTests.BookingSystemTests.BookSeat_HandlesScenariosCorrectly&lt;/TestId&gt;
+  &lt;/TestAncestor&gt;
+&lt;/SessionState&gt;</s:String></wpf:ResourceDictionary>
