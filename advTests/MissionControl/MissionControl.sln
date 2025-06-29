@@ -1,0 +1,22 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MissionControl", "MissionControl\MissionControl.csproj", "{CFC18275-0816-4DA5-966B-41DDCF2E4E85}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MissionControlTests", "MissionControlTests\MissionControlTests.csproj", "{F3C3AC13-BEEF-4E3E-B9B9-F8E50F44946D}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{CFC18275-0816-4DA5-966B-41DDCF2E4E85}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{CFC18275-0816-4DA5-966B-41DDCF2E4E85}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{CFC18275-0816-4DA5-966B-41DDCF2E4E85}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{CFC18275-0816-4DA5-966B-41DDCF2E4E85}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F3C3AC13-BEEF-4E3E-B9B9-F8E50F44946D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F3C3AC13-BEEF-4E3E-B9B9-F8E50F44946D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F3C3AC13-BEEF-4E3E-B9B9-F8E50F44946D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F3C3AC13-BEEF-4E3E-B9B9-F8E50F44946D}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
