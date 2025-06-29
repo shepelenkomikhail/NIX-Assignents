@@ -14,13 +14,6 @@ namespace CodingPrinciples.SOLID_exercises
         public double AvgTemperature { get; set; }
 
         public abstract void LandOn(Spaceship ship);
-        
-        public void display()
-        {
-            DisplayInfo displayInfo = new DisplayInfo();
-            displayInfo.DisplayInfoBasics(this);
-        }
-
     }
 
     public class DisplayInfo

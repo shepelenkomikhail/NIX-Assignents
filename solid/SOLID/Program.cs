@@ -47,8 +47,10 @@ class Program
         gasGiant.LandOn(spaceship);
         iceGiant.LandOn(spaceship);
 
-        solidPlanet.display();
-        gasGiant.display();
-        iceGiant.display();
+        DisplayInfo displayInfo = new DisplayInfo();
+
+        displayInfo(solidPlanet);
+        displayInfo(gasGiant);
+        displayInfo(iceGiant);
     }
 }
