@@ -15,9 +15,13 @@ namespace Events_Delegates_exercise
 
         public void LogMessage(string message)
         {
-            Console.WriteLine(message);
+            LoggerEvent?.Invoke(message);
         }
-        
+
+        public void FileMessage(string message)
+        {
+            FileEvent?.Invoke(message);
+        }
         
     }
 }

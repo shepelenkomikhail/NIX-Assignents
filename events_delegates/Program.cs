@@ -12,6 +12,16 @@
             //bin/debug/net8.0
             //File.AppendAllText($"..\\..\\..\\file_logs.txt", $"[File Log]: {message}\n");
         }
+        
+        static void ConsoleLoggerMicrosoft(object? sender, LoggingEventArgs e)
+        {
+            Console.WriteLine($"Log to console Log: {e.Message}");
+        }
+
+        static void FileLoggerMicrosoft(object? sender, LoggingEventArgs e)
+        {
+            File.AppendAllText("file_logs.txt", $"[File Log]: {e.Message}\n");
+        }
 
         static void Main(string[] args)
         {
@@ -47,14 +57,24 @@
             LoggingEvents loggingEvents = new LoggingEvents();
             
             loggingEvents.LoggerEvent += ConsoleLogger;
-            loggingEvents.LoggerEvent += FileLogger;
+            loggingEvents.FileEvent += FileLogger;
             
-            loggingEvents.LogMessage("Message one");
+            loggingEvents.LogMessage("Do something");
+            loggingEvents.FileMessage("Do something secret");
+            
+            loggingEvents.LoggerEvent -= ConsoleLogger;
+            loggingEvents.FileEvent -= FileLogger;
             
             #endregion
 
             #region LoggingMicrosoft
-
+            LoggingMicrosoft loggingMicrosoft = new LoggingMicrosoft();
+            
+            loggingMicrosoft.LogEvent += ConsoleLoggerMicrosoft;
+            
+            loggingMicrosoft.LogMessage("Do smth with Microsoft logging");
+            loggingMicrosoft.FileMessage("Do smth secret with Microsoft logging");
+            
             #endregion
         }
     }
