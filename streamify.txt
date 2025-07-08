@@ -1,0 +1,302 @@
+--- Class tasks
+CREATE TABLE IF NOT EXISTS Actors(
+    actor_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    actor_name TEXT NOT NULL,
+    date_of_birth DATE NOT NULL,
+    nationality TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS Movies(
+    movie_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    movie_title TEXT NOT NULL,
+    release_date DATE NOT NULL,
+    genre TEXT NOT NULL,
+    director TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS Actor_Movie(
+    actor_movie_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    actor_id INTEGER NOT NULL,
+    movie_id INTEGER NOT NULL,
+    CONSTRAINT fk_actor_const FOREIGN KEY (actor_id) REFERENCES Actors(actor_id) 
+    CONSTRAINT fk_movie_const FOREIGN KEY (movie_id) REFERENCES Movies(movie_id) 
+);
+
+ALTER TABLE Movies ADD COLUMN rating REAL;
+
+INSERT INTO Movies (movie_title, genre, release_date, rating) VALUES 
+    ('The Lion King', 'Animation', 1994, 8.5);
+    
+INSERT INTO Movies (movie_title, genre, release_date, rating) VALUES
+    ('Frozen', 'Animation', 2013, 7.4),
+    ('Coco', 'Animation', 2011, 8.4),
+    ('Tangled', 'Animation', 2010, 7.8);
+    
+SELECT * FROM Movies;
+
+-------- Home tasks
+-- Update Task1
+DROP TABLE IF EXISTS Actors;
+DROP TABLE IF EXISTS Actor_Movie;
+DROP TABLE IF EXISTS Movies;
+
+CREATE TABLE IF NOT EXISTS Movies(
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    title TEXT NOT NULL,
+    genre TEXT NOT NULL,
+    release_year INTEGER NOT NULL,
+    rating REAL NOT NULL,
+    production_company TEXT
+);
+
+INSERT INTO Movies (title, genre, release_year, rating, production_company) VALUES
+('The Lord of the Rings: The Fellowship of the Ring', 'Adventure', 2001, 8.8, NULL),
+('Inception', 'Sci-Fi', 2010, 8.8, NULL),
+('Parasite', 'Drama', 2019, 8.5, NULL),
+('The Grand Budapest Hotel', 'Comedy', 2014, 8.1, NULL);
+
+UPDATE Movies
+SET production_company = 'Streamify Exclusive'
+WHERE release_year > 2022;
+
+SELECT * FROM Movies;
+
+
+-- Update Task 3
+DROP TABLE IF EXISTS Movies;
+CREATE TABLE IF NOT EXISTS Movies(
+    movie_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    title TEXT NOT NULL,
+    genre TEXT,
+    rating REAL,
+    production_company TEXT
+);
+
+INSERT INTO Movies VALUES
+    (1, 'Movie', 'Comedy', 9.1, 'NIX');
+
+UPDATE Movies
+SET rating = rating - 1.0
+WHERE genre = 'Comedy' AND rating > 9.0;
+
+-- Update Task4
+CREATE TABLE users (
+    user_id INTEGER PRIMARY KEY,
+    user_first_name TEXT NOT NULL,
+    user_last_name TEXT NOT NULL,
+    user_email TEXT NOT NULL
+);
+
+INSERT INTO users (user_id, user_first_name, user_last_name, user_email) VALUES
+    (1, 'Adolph', 'Mc Carroll', 'amCCArroll0@wufoo.com'),
+    (2, 'Cammy', 'Watsham', 'cwatshaM1@toplist.cz'),
+    (3, 'Ettie', 'Rackstraw', 'erackSTraw2@washington.edu'),
+    (4, 'Torry', 'Clutram', 'tclutram3@posterous.com'),
+    (5, 'Estrellita', 'Elan', 'eelan4@imageshack.us'),
+    (6, 'Gerald', 'Shrimpton', 'gshrimpton5@vinaora.com');
+
+UPDATE users 
+SET user_email = LOWER(user_email);
+
+
+--Update Task5
+DROP TABLE IF EXISTS Movies;
+CREATE TABLE IF NOT EXISTS Movies(
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    title TEXT NOT NULL,
+    genre TEXT NOT NULL,
+    release_year INTEGER NOT NULL,
+    rating REAL NOT NULL,
+    production_company TEXT
+);
+
+INSERT INTO Movies (title, genre, release_year, rating, production_company) VALUES
+('The Lord of the Rings: The Fellowship of the Ring', 'Adventure', 2001, 8.8, NULL),
+('Inception', 'Sci-Fi', 2010, 8.8, NULL),
+('Parasite', 'Drama', 2019, 8.5, NULL),
+('The Grand Budapest Hotel', 'Comedy', 2014, 8.1, NULL);
+
+UPDATE Movies
+SET production_company = 'Streamify Originals'
+WHERE rating > 8.5 
+AND production_company IS NULL;
+
+-- Filtering tasks
+DROP TABLE IF EXISTS Users;
+DROP TABLE IF EXISTS users;
+
+CREATE TABLE IF NOT EXISTS Users (
+    user_id INTEGER PRIMARY KEY,
+    user_first_and_last_name TEXT NOT NULL,
+    user_email TEXT NOT NULL UNIQUE,
+    user_subscription_type TEXT NOT NULL,
+    user_subscription_status TEXT NOT NULL,
+    user_country_of_residence TEXT NOT NULL,
+    user_gender TEXT NOT NULL,
+    user_age INTEGER NOT NULL
+);
+
+INSERT INTO Users (user_id, user_first_and_last_name, user_email, user_subscription_type, user_subscription_status, user_country_of_residence, user_gender, user_age) VALUES
+(1, 'Cammy Watsham', 'cwatsham1@toplist.cz', 'premium', 'active', 'England', 'female', 45),
+(4, 'Estrellita Elan', 'eelan4@imageshack.us', 'standard', 'inactive', 'Italy', 'male', 31),
+(6, 'Kettie MacDaid', 'kmacdaid6@hibu.com', 'premium', 'active', 'Sweden', 'male', 29),
+(7, 'Harwell Barlthrop', 'hbarlthrop7@ebay.com', 'standard', 'active', 'England', 'male', 19),
+(8, 'Adriena Gutowski', 'agutowski8@jiathis.com', 'premium', 'active', 'Norway', 'female', 37);
+
+-- Filtering Task1
+SELECT user_first_and_last_name, user_subscription_type, user_subscription_status
+FROM Users 
+WHERE user_subscription_type = 'premium';
+
+-- Filtering Task2
+SELECT user_first_and_last_name, user_subscription_type, user_country_of_residence
+FROM Users 
+WHERE user_subscription_type = 'premium' OR user_country_of_residence = 'England';
+
+-- Filtering Task3
+SELECT user_first_and_last_name, user_subscription_status, user_gender, user_age
+FROM Users 
+WHERE user_subscription_status = 'active' AND (user_gender = 'female' OR user_age > 40);
+
+-- Filtering Task4
+SELECT user_first_and_last_name, user_country_of_residence
+FROM Users 
+WHERE  user_country_of_residence != 'England';
+
+-- Filtering Task5
+SELECT user_first_and_last_name, user_subscription_status, user_country_of_residence, user_gender, user_age
+FROM Users 
+WHERE (user_subscription_status = 'active' AND user_age < 40)
+AND (user_country_of_residence = 'Norway' OR user_gender = 'male');
+
+
+-- Ordering tasks
+DROP TABLE Actors;
+
+CREATE TABLE IF NOT EXISTS Actors (
+    id INTEGER PRIMARY KEY,
+    name TEXT NOT NULL,
+    birth_year INTEGER,
+    nationality TEXT,
+    movie_count INTEGER,
+    rating REAL
+);
+
+INSERT INTO Actors (id, name, birth_year, nationality, movie_count, rating) VALUES
+(1, 'Leonardo DiCaprio', 1974, 'American', 50, 9.2),
+(2, 'Meryl Streep', 1949, 'American', 60, 9.5),
+(3, 'Tom Hardy', 1977, 'British', 35, 8.9),
+(4, 'Keanu Reeves', 1964, 'Canadian', 45, 8.8),
+(5, 'Scarlett Johansson', 1984, 'American', 55, 8.7),
+(6, 'Anthony Hopkins', 1937, 'British', 70, 9.3),
+(7, 'Natalie Portman', 1981, 'Israeli', 40, 8.6),
+(8, 'Daniel Day-Lewis', 1957, 'British', 30, 9.8);
+
+-- Ordering Task1
+SELECT name, nationality 
+FROM Actors
+WHERE nationality = 'British'
+ORDER BY name ASC;
+
+-- Ordering Task5
+SELECT name, birth_year, rating 
+FROM Actors
+WHERE birth_year > 1960
+ORDER BY rating DESC;
+
+-- Limiting tasks
+DROP TABLE Actors;
+
+CREATE TABLE IF NOT EXISTS Actors (
+    id INTEGER PRIMARY KEY,
+    name TEXT NOT NULL,
+    birth_year INTEGER,
+    nationality TEXT,
+    movie_count INTEGER,
+    rating REAL
+);
+
+INSERT INTO Actors (id, name, birth_year, nationality, movie_count, rating) VALUES
+(1, 'Leonardo DiCaprio', 1974, 'American', 50, 9.2),
+(2, 'Meryl Streep', 1949, 'American', 60, 9.5),
+(3, 'Tom Hardy', 1977, 'British', 35, 8.9),
+(4, 'Keanu Reeves', 1964, 'Canadian', 45, 8.8),
+(5, 'Scarlett Johansson', 1984, 'American', 55, 8.7),
+(6, 'Anthony Hopkins', 1937, 'British', 70, 9.3),
+(7, 'Natalie Portman', 1981, 'Israeli', 40, 8.6),
+(8, 'Daniel Day-Lewis', 1957, 'British', 30, 9.8),
+(9, 'Katharine Hepburn', 1907, 'American', 40, 9.9),
+(10, 'Cate Blanchett', 1969, 'Australian', 30, 9.6);
+
+-- Limiting Task3
+SELECT name, rating 
+FROM Actors
+WHERE rating > 9.0
+ORDER BY rating DESC
+LIMIT 3;
+
+-- Limiting Task5
+SELECT name, rating 
+FROM Actors
+WHERE rating > 8.8 
+AND nationality = 'British' OR nationality ='American'
+ORDER BY rating DESC
+LIMIT 2
+OFFSET 2;
+
+-- Simple queries
+SELECT name
+FROM Actors
+WHERE name LIKE 'K%';
+
+SELECT name, birth_year
+FROM Actors
+WHERE name LIKE 'K%'
+AND birth_year > 1960;
+
+SELECT name, rating
+FROM Actors
+WHERE rating BETWEEN 8.5 AND 9.5;
+
+-- Aggregates tasks
+CREATE TABLE IF NOT EXISTS Subscriptions (
+    id INTEGER PRIMARY KEY,
+    user_id INTEGER NOT NULL,
+    subscription_plan TEXT NOT NULL,
+    amount REAL NOT NULL,
+    payment_method TEXT NOT NULL,
+    payment_date DATE,
+    renewal_date DATE
+);
+
+INSERT INTO Subscriptions (id, user_id, subscription_plan, amount, payment_method, payment_date, renewal_date) VALUES
+(1, 826, 'Basic', 9.99, 'Credit Card', '2024-01-15', '2024-02-15'),
+(2, 108, 'Premium', 14.99, 'PayPal', '2024-01-18', '2024-02-18'),
+(3, 972, 'Basic', 9.99, 'PayPal', '2024-02-10', '2024-03-10'),
+(4, 480, 'Standard', 11.99, 'Credit Card', '2024-02-14', '2024-04-14'),
+(5, 973, 'Premium', 14.99, 'Bank Transfer', '2024-03-03', '2024-04-03'),
+(6, 458, 'Standard', 11.99, 'Bank Transfer', '2024-03-20', '2024-04-20'),
+(7, 298, 'Premium', 14.99, 'Credit Card', NULL, NULL),
+(8, 142, 'Basic', 9.99, 'Credit Card', '2024-03-28', '2024-04-28'),
+(9, 862, 'Standard', 11.99, 'Credit Card', '2024-03-30', '2024-04-30'),
+(10, 903, 'Premium', 14.99, 'Bank Transfer', '2024-03-31', '2024-04-31'),
+(11, 309, 'Basic', 9.99, 'Bank Transfer', NULL, NULL),
+(12, 628, 'Standard', 11.99, 'Bank Transfer', '2024-01-25', '2024-02-25'),
+(13, 287, 'Premium', 14.99, 'PayPal', NULL, NULL),
+(14, 170, 'Basic', 9.99, 'PayPal', NULL, NULL);
+
+-- Aggregates Task1
+SELECT SUM(amount) as total_revenue FROM Subscriptions;
+
+-- Aggregates Task2
+SELECT AVG(amount) as average_amount FROM Subscriptions;
+
+-- Aggregates Task3
+SELECT SUM(amount) as total_revenue FROM Subscriptions WHERE amount > 10;
+
+-- Aggregates Task4
+SELECT AVG(amount) as average_amount FROM Subscriptions WHERE payment_method = 'PayPal';
+
+-- Aggregates Task5
+SELECT AVG(amount) as average_amount FROM Subscriptions 
+WHERE subscription_plan = 'Standard' OR subscription_plan = 'Basic';
