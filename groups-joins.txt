@@ -49,3 +49,223 @@ FROM Subscriptions s1
 GROUP BY subscription_plan, payment_method
 HAVING total_paid > 20;
 
+-- JOIN inits (+group_by2)
+DROP TABLE Movies;
+DROP TABLE Actors;
+DROP TABLE Users;
+
+CREATE TABLE IF NOT EXISTS Users (
+    user_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    username TEXT NOT NULL UNIQUE,
+    email TEXT NOT NULL UNIQUE,
+    region TEXT
+);
+
+CREATE TABLE IF NOT EXISTS Directors (
+    director_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS Movies (
+    movie_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    title TEXT NOT NULL,
+    director_id INTEGER,
+    release_year INTEGER,
+    CONSTRAINT director_fk FOREIGN KEY (director_id) REFERENCES directors(director_id)
+);
+
+CREATE TABLE IF NOT EXISTS Genres (
+    genre_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL UNIQUE
+);
+
+
+CREATE TABLE IF NOT EXISTS MovieGenres (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    movie_id INTEGER NOT NULL,
+    genre_id INTEGER NOT NULL,
+    CONSTRAINT movie_fk FOREIGN KEY (movie_id) REFERENCES movies(movie_id),
+    CONSTRAINT genre_fk FOREIGN KEY (genre_id) REFERENCES genres(genre_id)
+);
+
+CREATE TABLE IF NOT EXISTS MovieRatings (
+    rating_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER NOT NULL,
+    movie_id INTEGER NOT NULL,
+    rating REAL NOT NULL,
+    rated_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT user_fk FOREIGN KEY (user_id) REFERENCES users(user_id),
+    CONSTRAINT movie_fk FOREIGN KEY (movie_id) REFERENCES movies(movie_id),
+    CONSTRAINT rating_positive CHECK (rating >= 0 AND rating <= 10)
+);
+
+CREATE TABLE IF NOT EXISTS WatchHistory (
+    watch_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER NOT NULL,
+    movie_id INTEGER NOT NULL,
+    watch_date DATE NOT NULL,
+    watch_time_minutes INTEGER,
+    device_type TEXT,
+    CONSTRAINT user_fk FOREIGN KEY (user_id) REFERENCES users(user_id),
+    CONSTRAINT movie_fk FOREIGN KEY (movie_id) REFERENCES movies(movie_id)
+);
+
+INSERT INTO Users (username, email, region) VALUES
+    ('Kelvin', 'kelvin@solaris.com', 'North America'),
+    ('Gibarian', 'gibarian@solaris.com', 'Europe'),
+    ('Pirx', 'pirx@pilot.com', 'Asia'),
+    ('Ijon', 'ijon@pilot.com', 'South America'),
+    ('Sartorius', 'sartorius@solaris.com', 'Africa');
+
+INSERT INTO Directors (name) VALUES
+    ('the Daniels'),
+    ('Ari Aster'),
+    ('Sidney Lumet'),
+    ('Wim Wenders'),
+    ('Jordan Peele'),
+    ('New Director');
+
+INSERT INTO Genres (name) VALUES
+    ('Comedy'),
+    ('Horror'),
+    ('Drama'),
+    ('Sci-Fi'),
+    ('Documentary');
+
+INSERT INTO Movies (title, director_id, release_year) VALUES
+    ('Everything Everywhere All at Once', 1, 2022),            -- the Daniels
+    ('Midsommar', 2, 2019),         -- Ari Aster
+    ('12 Angry Men', 3, 1957),        -- Sidney Lumet
+    ('Perfect Days', 4, 2023),  -- Wim Wenders
+    ('Hereditary', 2, 2018),        -- Ari Aster
+    ('Nope', 5, 2022),        -- Ari Aster
+    ('Secret Project', 1, 2026);
+
+INSERT INTO MovieGenres (movie_id, genre_id)
+VALUES
+(
+    (SELECT movie_id FROM Movies WHERE title = 'Everything Everywhere All at Once'),
+    (SELECT genre_id FROM Genres WHERE name = 'Comedy')
+),
+(
+    (SELECT movie_id FROM Movies WHERE title = 'Everything Everywhere All at Once'),
+    (SELECT genre_id FROM Genres WHERE name = 'Sci-Fi')
+),
+(
+    (SELECT movie_id FROM Movies WHERE title = 'Everything Everywhere All at Once'),
+    (SELECT genre_id FROM Genres WHERE name = 'Drama')
+),
+(
+    (SELECT movie_id FROM Movies WHERE title = 'Midsommar'),
+    (SELECT genre_id FROM Genres WHERE name = 'Horror')
+),
+(
+    (SELECT movie_id FROM Movies WHERE title = 'Midsommar'),
+    (SELECT genre_id FROM Genres WHERE name = 'Drama')
+),
+(
+    (SELECT movie_id FROM Movies WHERE title = '12 Angry Men'),
+    (SELECT genre_id FROM Genres WHERE name = 'Drama')
+),
+(
+    (SELECT movie_id FROM Movies WHERE title = 'Perfect Days'),
+    (SELECT genre_id FROM Genres WHERE name = 'Drama')
+),
+(
+    (SELECT movie_id FROM Movies WHERE title = 'Nope'),
+    (SELECT genre_id FROM Genres WHERE name = 'Sci-Fi')
+),
+(
+    (SELECT movie_id FROM Movies WHERE title = 'Nope'),
+    (SELECT genre_id FROM Genres WHERE name = 'Horror')
+)
+;
+
+INSERT INTO MovieRatings (user_id, movie_id, rating)
+VALUES
+(
+    (SELECT user_id FROM Users WHERE username = 'Kelvin'),
+    (SELECT movie_id FROM Movies WHERE title = 'Everything Everywhere All at Once'),
+    9.0
+),
+(
+    (SELECT user_id FROM Users WHERE username = 'Kelvin'),
+    (SELECT movie_id FROM Movies WHERE title = 'Midsommar'),
+    8.5
+),
+(
+    (SELECT user_id FROM Users WHERE username = 'Gibarian'),
+    (SELECT movie_id FROM Movies WHERE title = '12 Angry Men'),
+    9.5
+),
+(
+    (SELECT user_id FROM Users WHERE username = 'Gibarian'),
+    (SELECT movie_id FROM Movies WHERE title = 'Perfect Days'),
+    7.0
+),
+(
+    (SELECT user_id FROM Users WHERE username = 'Pirx'),
+    (SELECT movie_id FROM Movies WHERE title = 'Midsommar'),
+    8.0
+);
+
+INSERT INTO WatchHistory (user_id, movie_id, watch_date, watch_time_minutes, device_type)
+VALUES
+(
+    (SELECT user_id FROM Users WHERE username = 'Pirx'),
+    (SELECT movie_id FROM Movies WHERE title = 'Midsommar'),
+    '2024-06-01',
+    148,
+    'Smart TV'
+),
+(
+    (SELECT user_id FROM Users WHERE username = 'Pirx'),
+    (SELECT movie_id FROM Movies WHERE title = 'Perfect Days'),
+    '2024-06-05',
+    127,
+    'Laptop'
+),
+(
+    (SELECT user_id FROM Users WHERE username = 'Gibarian'),
+    (SELECT movie_id FROM Movies WHERE title = '12 Angry Men'),
+    '2024-06-10',
+    154,
+    'Tablet'
+),
+(
+    (SELECT user_id FROM Users WHERE username = 'Gibarian'),
+    (SELECT movie_id FROM Movies WHERE title = 'Perfect Days'),
+    '2024-06-15',
+    169,
+    'Smartphone'
+);
+
+
+-- Inner join
+-- Task 2 
+SELECT m.title, d.name
+FROM Movies m
+JOIN Directors d ON d.director_id = m.director_id;
+
+-- Task 3
+SELECT m.title
+FROM Movies m
+JOIN MovieGenres mg ON m.movie_id = mg.movie_id
+JOIN Genres g ON mg.genre_id = g.genre_id
+WHERE g.name = 'Comedy';
+
+-- LEFT/RIGHT joins
+-- Task 2
+SELECT u.username, mr.rating
+FROM Users u
+LEFT JOIN MovieRatings mr ON u.user_id = mr.user_id;
+
+-- Full joins
+SELECT m.title, d.name
+FROM Movies m
+FULL JOIN Directors d ON m.director_id = d.director_id;
+
+
+
+-- Assignments
+-- Iner join
