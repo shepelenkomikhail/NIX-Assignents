@@ -265,7 +265,61 @@ SELECT m.title, d.name
 FROM Movies m
 FULL JOIN Directors d ON m.director_id = d.director_id;
 
+-- Grouping
+-- Task 3
+SELECT m.title, AVG(mr.rating) as avg_rating
+FROM Movies m
+JOIN MovieRatings mr ON m.movie_id = mr.movie_id
+GROUP BY m.title;
 
+-- Task 4
+SELECT m.title, COUNT(mr.rating) as count_rating
+FROM Movies m
+JOIN MovieRatings mr ON m.movie_id = mr.movie_id
+GROUP BY m.title
+HAVING count_rating >= 2;
 
 -- Assignments
 -- Iner join
+
+-- Task 4
+SELECT u.username, m.title, mr.rating
+FROM Users u
+JOIN MovieRatings mr ON u.user_id = mr.user_id
+JOIN Movies m ON mr.movie_id = m.movie_id
+WHERE mr.rating < 9;
+
+-- Task 5
+SELECT m.title, COUNT(DISTINCT wh.user_id) AS user_count
+FROM WatchHistory wh
+JOIN Movies m ON m.movie_id = wh.movie_id
+GROUP BY m.movie_id, m.title
+HAVING COUNT(DISTINCT wh.user_id) > 1;
+
+-- LEFT and RIGHT JOIN
+-- Task 3
+SELECT m.title, g.name
+FROM MovieGenres mg
+FULL JOIN Movies m ON m.movie_id = mg.movie_id
+LEFT JOIN Genres g ON mg.genre_id = g.genre_id;
+
+-- Task 4
+SELECT g.name, m.title
+FROM MovieGenres mg
+FULL JOIN Movies m ON m.movie_id = mg.movie_id
+RIGHT JOIN Genres g ON mg.genre_id = g.genre_id
+ORDER BY g.name;
+
+-- FULL & CROSS JOIN
+-- assignment: list all users with the movie they rated (username, title of movie, their rating)
+--    include all users and all movies (even if a user didn't rate anything yet, and movies that noone rated)
+SELECT u.username, m.title, mr.rating
+FROM Users u
+FULL JOIN MovieRatings mr ON u.user_id = mr.user_id
+FULL JOIN Movies m ON mr.movie_id = m.movie_id;
+
+--Grouping Basics (these need join) - why do we need join here? :-)
+-- TASK#2
+SELECT name
+FROM Genres
+GROUP BY name;
