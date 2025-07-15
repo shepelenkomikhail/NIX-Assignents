@@ -1,0 +1,339 @@
+INSERT INTO WatchHistory (user_id, movie_id, watch_date, watch_time_minutes, device_type)
+VALUES
+(   (SELECT user_id FROM Users WHERE username = 'Pirx'),
+    (SELECT movie_id FROM Movies WHERE title = 'Midsommar'),
+    '2025-06-01',
+    148,
+    'Smart TV'
+),
+(
+    (SELECT user_id FROM Users WHERE username = 'Pirx'),
+    (SELECT movie_id FROM Movies WHERE title = 'Perfect Days'),
+    '2025-06-05',
+    127,
+    'Laptop'
+),
+(
+    (SELECT user_id FROM Users WHERE username = 'Gibarian'),
+    (SELECT movie_id FROM Movies WHERE title = '12 Angry Men'),
+    '2025-06-10',
+    154,
+    'Tablet'
+),
+(
+    (SELECT user_id FROM Users WHERE username = 'Gibarian'),
+    (SELECT movie_id FROM Movies WHERE title = 'Perfect Days'),
+    '2025-06-15',
+    169,
+    'Smartphone'
+);
+
+-- add 1000000 random rows
+WITH RECURSIVE
+nums(n) AS (
+  SELECT 1
+  UNION ALL
+  SELECT n + 1 FROM nums WHERE n < 1000000
+),
+-- Define the base data to cycle through (user_id, movie_id, watch_time, device)
+base_data(i, user_id, movie_id, watch_time, device_type) AS (
+  VALUES
+    (1, 3, 2, 148, 'Smart TV'),
+    (2, 3, 4, 127, 'Laptop'),
+    (3, 2, 3, 154, 'Tablet'),
+    (4, 2, 4, 169, 'Smartphone')
+)
+INSERT INTO WatchHistory (user_id, movie_id, watch_date, watch_time_minutes, device_type)
+SELECT
+  bd.user_id,
+  bd.movie_id,
+  date('2024-06-01', (nums.n - 1) || ' days'),  -- Increment date starting from 2024-06-01
+  bd.watch_time,
+  bd.device_type
+FROM
+  nums
+JOIN
+  base_data bd ON ((nums.n - 1) % 4) + 1 = bd.i;
+  
+
+-- Copy tables that'll be the same as the ones we have
+-- We'll create indexes on these tables
+DROP TABLE Movies_Indexed;
+DROP TABLE MovieRatings_Indexed;
+DROP TABLE Users_Indexed;
+DROP TABLE WatchHistory_Indexed;
+
+CREATE TABLE Movies_Indexed AS SELECT * FROM Movies;
+CREATE TABLE MovieRatings_Indexed AS SELECT * FROM MovieRatings;
+CREATE TABLE Users_Indexed AS SELECT * FROM Users;
+CREATE TABLE WatchHistory_Indexed AS SELECT * FROM WatchHistory;
+
+-- 1) index on PK
+-- usually autmatically gets created for PH and UNIQUE
+CREATE INDEX idx_movies_title ON Movies_Indexed(movie_id);
+
+
+-- => indexes don't always do something
+
+--query to try
+SELECT movie_id, title, release_year
+FROM Movies;
+
+-- explain query on non-indexed table:
+EXPLAIN QUERY PLAN
+SELECT movie_id, title, release_year
+FROM Movies;
+
+-- explain query on indexed table:
+EXPLAIN QUERY PLAN
+SELECT movie_id, title, release_year
+FROM Movies_Indexed;
+
+
+--2) create index on FK we'll join on
+--CREATE INDEX idx_movies_title ON Movies_Indexed(title);
+CREATE INDEX idx_movieratings_movie_id ON MovieRatings_Indexed(movie_id);
+CREATE INDEX idx_movieratings_user_id ON MovieRatings_Indexed(user_id);
+
+EXPLAIN QUERY PLAN
+SELECT m.title, u.username, r.rating
+FROM Movies m
+JOIN MovieRatings r ON m.movie_id = r.movie_id
+JOIN Users u ON r.user_id = u.user_id
+WHERE m.title LIKE '%o%';
+ 
+EXPLAIN QUERY PLAN   
+SELECT m.title, u.username, r.rating
+FROM Movies_Indexed m
+JOIN MovieRatings_Indexed r ON m.movie_id = r.movie_id
+JOIN Users_Indexed u ON r.user_id = u.user_id
+WHERE m.title LIKE '%o%';
+
+
+-- 3) index on filtered column
+CREATE INDEX idx_watch_date ON WatchHistory_Indexed(watch_date);
+
+-- SCAN: - go through every row
+EXPLAIN QUERY PLAN
+SELECT *
+FROM WatchHistory
+WHERE watch_date BETWEEN '2025-01-01' AND '2025-12-30';
+
+-- can use index instead of linear search
+EXPLAIN QUERY PLAN
+SELECT *
+FROM WatchHistory_Indexed
+WHERE watch_date BETWEEN '2025-01-01' AND '2025-12-30';
+
+-- 4) Join + Filter on indexed column
+
+--SCAN - go through every row
+EXPLAIN QUERY PLAN
+SELECT Users.username, Movies.title, WatchHistory.watch_date
+FROM WatchHistory
+JOIN Users On WatchHistory.user_id = Users.user_id
+JOIN Movies On WatchHistory.movie_id = Movies.movie_id
+WHERE watch_date BETWEEN '2025-01-01' AND '2025-12-30';
+
+--can use index instead of linear search
+EXPLAIN QUERY PLAN
+SELECT Users_Indexed.username, Movies_Indexed.title, WatchHistory_Indexed.watch_date
+FROM WatchHistory_Indexed
+JOIN Users_Indexed On WatchHistory_Indexed.user_id = Users_Indexed.user_id
+JOIN Movies_Indexed On WatchHistory_Indexed.movie_id = Movies_Indexed.movie_id
+WHERE watch_date BETWEEN '2025-01-01' AND '2025-12-30';
+
+
+----------------------------------------------------------------
+-- TASK #1:
+-- create index for WatchHistory(device_type)
+CREATE INDEX idx_device_type ON WatchHistory_Indexed(device_type);
+-- query: 
+-- show :(user_name, movie_name, watch_date, device_type)
+SELECT ui.username, mi.title, wh.watch_date, wh.device_type
+FROM WatchHistory_Indexed wh
+JOIN Users_Indexed ui ON wh.user_id = ui.user_id
+JOIN Movies_indexed mi ON wh.movie_id = mi.movie_id
+-- that was watched on a Tablet
+WHERE device_type = 'Tablet';
+-- see plan for indexed and non-indexed tables
+
+EXPLAIN QUERY PLAN
+SELECT ui.username, mi.title, wh.watch_date, wh.device_type
+FROM WatchHistory wh
+JOIN Users ui ON wh.user_id = ui.user_id
+JOIN Movies mi ON wh.movie_id = mi.movie_id
+WHERE device_type = 'Tablet';
+
+
+EXPLAIN QUERY PLAN
+SELECT ui.username, mi.title, wh.watch_date, wh.device_type
+FROM WatchHistory_Indexed wh
+JOIN Users_Indexed ui ON wh.user_id = ui.user_id
+JOIN Movies_indexed mi ON wh.movie_id = mi.movie_id
+WHERE device_type = 'Tablet';
+
+-- TASK #2:
+-- we want to list all the movies along with their genre(s) and the movie's release_year
+-- show only movies where the release year is after 2022
+-- write the query for both the indexed and non-indexed tables
+-- check the query plan
+-- what index should you create to help?
+-- create and run the queries again
+
+SELECT title, release_year, g.name
+FROM Movies_Indexed mi
+JOIN MovieGenres m ON mi.movie_id = m.movie_id
+JOIN Genres g ON m.genre_id = g.genre_id
+WHERE release_year > 2022;
+
+SELECT title, release_year, g.name
+FROM Movies mi
+JOIN MovieGenres m ON mi.movie_id = m.movie_id
+JOIN Genres g ON m.genre_id = g.genre_id
+WHERE release_year > 2022;
+
+CREATE INDEX idx_release_year ON Movies_Indexed(release_year);
+
+EXPLAIN QUERY PLAN
+SELECT title, release_year, g.name
+FROM Movies_Indexed mi
+JOIN MovieGenres m ON mi.movie_id = m.movie_id
+JOIN Genres g ON m.genre_id = g.genre_id
+WHERE release_year > 2022;
+
+EXPLAIN QUERY PLAN
+SELECT title, release_year, g.name
+FROM Movies mi
+JOIN MovieGenres m ON mi.movie_id = m.movie_id
+JOIN Genres g ON m.genre_id = g.genre_id
+WHERE release_year > 2022;
+
+----------------------------------------------------------------
+
+-- TRIGGERS
+-- here:
+-- When: BEFORE / AFTER
+-- Action:  DELETE / INSERT / UPDATE / UPDATE OF
+-- no stored procedures in SQLite
+
+-- Example:
+-- We want to log every new user that was added with their name, email and date of the registration
+-- to a new table UserSignupsLog
+-- create a trigger that'll automatically add the new user to the UserSignupsLog table
+
+-- create the new table:
+CREATE TABLE UserSignupsLog(
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    username TEXT,
+    email TEXT,
+    registration_date DATE
+);
+
+--create the trigger
+CREATE TRIGGER before_user_insert
+BEFORE INSERT ON Users
+FOR EACH ROW
+BEGIN
+    INSERT INTO UserSignupsLog(username, email, registration_date)
+    VALUES (NEW.username, NEW.email, datetime('now'));
+END;
+
+--try it out :)
+
+INSERT INTO Users (username, email, region) VALUES
+    ('Bunny', 'bunny@monaawad.com', 'North America');
+
+SELECT *
+FROM UserSignupsLog;
+
+-- TASK: do together
+-- what if we update the email in Users table => update in UserSignupsLog
+DROP TRIGGER before_user_update;
+
+CREATE TRIGGER before_user_update
+BEFORE UPDATE ON Users
+FOR EACH ROW
+BEGIN
+    UPDATE UserSignupsLog
+    SET email = NEW.email
+    WHERE username = OLD.username;
+END;
+-- TODO
+
+-- try:
+UPDATE Users
+SET email = 'rouge@monaawad.com'
+WHERE username = 'Bunny';
+
+SELECT *
+FROM UserSignupsLog;
+
+-- TASK: practice on your own
+-- add a new user to the users table
+-- check if they appear in the users log table
+-- trigger: when we delete a user from the users table => delete from the userslog too
+
+INSERT INTO Users (username, email, region) VALUES
+    ('Bunny1', 'bunny1@monaawad.com', 'South America');
+
+SELECT *
+FROM UserSignupsLog;
+
+
+DROP TRIGGER after_user_delete;
+DROP TRIGGER before_user_delete;
+
+CREATE TRIGGER after_user_delete
+AFTER DELETE ON Users
+FOR EACH ROW
+BEGIN
+    DELETE FROM UserSignupsLog
+    WHERE username = OLD.username;
+END;
+
+DELETE FROM Users
+WHERE username = 'Bunny1';
+
+SELECT *
+FROM UserSignupsLog;
+
+-----------------------------------------------------
+-- VIEWS
+
+-- often need:
+CREATE VIEW IF NOT EXISTS MovieWithDirector AS
+SELECT Movies.movie_id, Movies.title, Directors.name AS director_name
+FROM Movies JOIN Directors
+    ON Movies.director_id = Directors.director_id;
+    
+--try:
+SELECT * 
+FROM MovieWithDirector 
+ORDER BY director_name, title;
+
+--add a new movie and try again:
+
+INSERT INTO Movies (title, director_id, release_year)
+VALUES ('Get Out', (SELECT director_id FROM Directors WHERE name = 'Jordan Peele'), 2017);
+
+SELECT * 
+FROM Movies;
+
+SELECT * 
+FROM MovieWithDirector;
+
+-- TASK:
+-- create a view for the movie ratings
+-- we want to see every information from the MovieRatings table (except PK)
+-- BUT! instead of the user_id and movie_id we want to see the user's name and the movie's name 
+DROP VIEW MovieRatingsWithNames ;
+
+CREATE VIEW IF NOT EXISTS MovieRatingsWithNames AS
+SELECT u.username, m.title, mr.rated_at, mr.rating
+FROM MovieRatings mr 
+JOIN Users u ON mr.user_id = u.user_id
+JOIN Movies m ON m.movie_id = mr.movie_id;
+
+SELECT * FROM MovieRatingsWithNames;
+SELECT * FROM MovieRatings;    
