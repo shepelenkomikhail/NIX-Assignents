@@ -1,0 +1,22 @@
+[
+  {
+    "email": "test@test.test",
+    "password": "test"
+  },
+  {
+    "email": "mike@gmail.com",
+    "password": "asda"
+  },
+  {
+    "email": "mike@gmail.com",
+    "password": "asdas"
+  },
+  {
+    "email": "mike@gmail.com",
+    "password": "asdas"
+  },
+  {
+    "email": "mik@gmail.com",
+    "password": "mike"
+  }
+]
