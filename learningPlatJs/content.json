@@ -1,0 +1,44 @@
+{
+  "Objects": [
+    {
+      "title": "What is an Object?",
+      "description": "An object is an instance of a class that contains both data and methods that operate on that data."
+    },
+    {
+      "title": "Creating Objects in C#",
+      "description": "You can create an object by using the 'new' keyword followed by the class name, e.g., `Person person = new Person();`"
+    },
+    {
+      "title": "Object Lifetime",
+      "description": "Objects in .NET are managed by the garbage collector which automatically frees memory when objects are no longer in use."
+    }
+  ],
+  "Classes": [
+    {
+      "title": "What is a Class?",
+      "description": "A class is a blueprint for creating objects. It defines properties and methods that the created objects will have."
+    },
+    {
+      "title": "Access Modifiers",
+      "description": "Classes can use modifiers like public, private, protected, and internal to control access."
+    },
+    {
+      "title": "Inheritance",
+      "description": "Classes in C# can inherit from other classes using the ':' symbol. This allows code reuse and polymorphism."
+    }
+  ],
+  "Types": [
+    {
+      "title": "Value Types vs Reference Types",
+      "description": "Value types store data directly, while reference types store a reference to the data's memory address."
+    },
+    {
+      "title": "Common Types in C#",
+      "description": "Common types include int, double, string, bool, object, and dynamic."
+    },
+    {
+      "title": "Type Conversion",
+      "description": "C# supports implicit and explicit type conversion using casting or conversion methods."
+    }
+  ]
+}
