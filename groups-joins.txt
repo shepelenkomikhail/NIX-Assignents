@@ -323,3 +323,32 @@ FULL JOIN Movies m ON mr.movie_id = m.movie_id;
 SELECT name
 FROM Genres
 GROUP BY name;
+
+
+--SUBQUERIES
+-- 1) find all users who have rated 'Midsommar'
+-- 2) all the movies that were rated by Kelvin 
+-- 	tip: user_id = (SELECT user_id) etc.. (so not just IN )
+SELECT username 
+FROM Users
+WHERE user_id = (
+    SELECT user_id 
+    FROM MovieRatings
+    WHERE movie_id = (
+        SELECT movie_id
+        FROM Movies
+        WHERE title = 'Midsommar'
+    )
+);
+
+SELECT title
+FROM Movies 
+WHERE movie_id = (
+    SELECT movie_id
+    FROM MovieRatings
+    WHERE user_id = (
+        SELECT user_id
+        FROM Users
+        WHERE username = 'Kelvin'
+    )
+);
